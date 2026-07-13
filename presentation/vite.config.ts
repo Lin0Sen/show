@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/okr-video/",
+  base: "/show/",
   server: {
     port: 5173,
   },
