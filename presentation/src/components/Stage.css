@@ -1,0 +1,14 @@
+.stage-letterbox {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--shell);
+  overflow: hidden;
+}
+
+.stage-frame {
+  transform-origin: center center;
+  flex-shrink: 0;
+}

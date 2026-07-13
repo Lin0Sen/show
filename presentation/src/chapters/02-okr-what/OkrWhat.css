@@ -1,0 +1,467 @@
+/* ─────────────────────────────────────────────────────────────────
+ * okr-what · 第 2 章
+ * warm-keynote: 奶油底 + 青色 accent + Inter 黑体 hero + 32px 玻璃卡
+ * 每步主导动作：drop / strike / grow / count / merge
+ * ───────────────────────────────────────────────────────────────── */
+
+.ow-scene {
+  width: 100%;
+  height: 100%;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--text);
+  position: relative;
+}
+
+/* ─── kicker 角标（同 cd- 风格） ─── */
+.ow-kicker {
+  position: absolute;
+  top: 56px;
+  left: var(--stage-pad-x);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ow-kicker-line {
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+}
+.ow-kicker-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ─── step 0: O + 三标签 ─── */
+.ow-scene-0 {
+  align-items: center;
+  justify-content: center;
+}
+.ow-o-wrap {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+.ow-o-letter {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 480px;
+  line-height: 0.85;
+  color: var(--accent);
+  letter-spacing: -0.06em;
+  animation: ow-o-drop 800ms var(--ease-back) 100ms backwards;
+}
+@keyframes ow-o-drop {
+  from { opacity: 0; transform: translateY(-30%) scale(1.4); }
+  60%  { opacity: 1; transform: translateY(0) scale(0.94); }
+  to   { transform: translateY(0) scale(1); }
+}
+.ow-o-meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.ow-o-is {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 120px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  animation: ow-fade-up 700ms var(--ease-quart) 350ms backwards;
+}
+.ow-o-tags {
+  display: flex;
+  gap: 20px;
+}
+.ow-o-tag {
+  padding: 16px 36px;
+  border-radius: 999px;
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--text-2);
+}
+.ow-o-tag-0 {
+  animation: ow-tag-drop 600ms var(--ease-back) 700ms backwards;
+}
+.ow-o-tag-1 {
+  animation: ow-tag-drop 600ms var(--ease-back) 850ms backwards;
+}
+.ow-o-tag-2 {
+  animation: ow-tag-drop 600ms var(--ease-back) 1000ms backwards;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@keyframes ow-tag-drop {
+  from { opacity: 0; transform: translateY(40px) scale(0.85); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.05); }
+  to   { transform: translateY(0) scale(1); }
+}
+
+/* ─── step 1: 反差对照 ─── */
+.ow-scene-1 {
+  align-items: center;
+}
+.ow-vs-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 56px;
+  align-items: center;
+  width: 90%;
+}
+.ow-vs-card {
+  padding: 72px 56px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.ow-vs-bad {
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  animation: ow-fade-up 700ms var(--ease-quart) 100ms backwards;
+}
+.ow-vs-good {
+  background: var(--card-glass-bg);
+  border: 2px solid var(--accent);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow), 0 0 60px var(--accent-soft);
+  animation: ow-good-drop 800ms var(--ease-back) 400ms backwards;
+}
+@keyframes ow-good-drop {
+  from { opacity: 0; transform: translateY(60px) scale(0.85); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.04); }
+  to   { transform: translateY(0) scale(1); }
+}
+.ow-vs-mark {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 80px;
+  line-height: 1;
+}
+.ow-vs-bad .ow-vs-mark { color: var(--text-faint); }
+.ow-vs-good .ow-vs-mark { color: var(--accent); }
+.ow-vs-label {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+.ow-vs-text {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 72px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.1;
+}
+.ow-vs-bad .ow-vs-text {
+  color: var(--text-mute);
+}
+.ow-vs-good .ow-vs-text {
+  color: var(--text);
+}
+.ow-vs-strike {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 6px;
+  background: var(--text-faint);
+  transform-origin: left center;
+  animation: ow-strike-grow 700ms var(--ease-expo) 800ms backwards;
+}
+@keyframes ow-strike-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.ow-vs-arrow {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 96px;
+  color: var(--accent);
+  animation: ow-arrow-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ow-arrow-pulse {
+  0%, 100% { transform: translateX(0); opacity: 0.7; }
+  50%      { transform: translateX(12px); opacity: 1; }
+}
+.ow-vs-sub {
+  font-family: var(--font-body);
+  font-size: 36px;
+  color: var(--text-mute);
+  margin-top: 64px;
+  font-weight: 500;
+  animation: ow-fade-in 500ms var(--ease-quart) 1100ms backwards;
+}
+
+/* ─── step 2: KR + 三件套 ─── */
+.ow-scene-2 {
+  align-items: center;
+  gap: 80px;
+}
+.ow-kr-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 48px;
+}
+.ow-kr-letter {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 320px;
+  line-height: 0.85;
+  color: var(--accent);
+  letter-spacing: -0.06em;
+  animation: ow-kr-drop 800ms var(--ease-back) 100ms backwards;
+}
+@keyframes ow-kr-drop {
+  from { opacity: 0; transform: translateY(-40%) scale(1.3); }
+  60%  { opacity: 1; transform: translateY(0) scale(0.96); }
+  to   { transform: translateY(0) scale(1); }
+}
+.ow-kr-is {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 96px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  animation: ow-fade-up 700ms var(--ease-quart) 400ms backwards;
+}
+.ow-kr-formula {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.ow-kr-part {
+  padding: 32px 56px;
+  border-radius: var(--r-card);
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--text-2);
+}
+.ow-kr-part-1 {
+  animation: ow-formula-grow 600ms var(--ease-back) 700ms backwards;
+}
+.ow-kr-part-2 {
+  animation: ow-formula-grow 600ms var(--ease-back) 900ms backwards;
+}
+.ow-kr-part-3 {
+  animation: ow-formula-grow 600ms var(--ease-back) 1100ms backwards;
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 40px var(--accent-soft);
+}
+@keyframes ow-formula-grow {
+  from { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  to   { transform: scale(1); }
+}
+.ow-kr-plus {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 64px;
+  color: var(--text-faint);
+  animation: ow-fade-in 400ms var(--ease-quart) 800ms backwards;
+}
+
+/* ─── step 3: 双案例 + 数字递增 ─── */
+.ow-scene-3 {
+  align-items: center;
+}
+.ow-case-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  width: 86%;
+}
+.ow-case-card {
+  padding: 64px 56px;
+  border-radius: var(--r-card);
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.ow-case-card:first-child {
+  animation: ow-case-drop 700ms var(--ease-back) 100ms backwards;
+}
+.ow-case-card:last-child {
+  animation: ow-case-drop 700ms var(--ease-back) 350ms backwards;
+}
+@keyframes ow-case-drop {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ow-case-label {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+.ow-case-num {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  line-height: 0.9;
+}
+.ow-case-num-val {
+  font-size: 200px;
+  color: var(--accent);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.ow-case-num-unit {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  color: var(--text);
+  font-weight: 700;
+}
+.ow-case-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--surface-3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ow-case-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 6px;
+  transform-origin: left center;
+  animation: ow-bar-grow 900ms var(--ease-expo) 500ms backwards;
+}
+@keyframes ow-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.div-clue {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.ow-case-sub {
+  font-family: var(--font-body);
+  font-size: 40px;
+  color: var(--text-mute);
+  margin-top: 56px;
+  font-weight: 500;
+  animation: ow-fade-in 500ms var(--ease-quart) 900ms backwards;
+}
+
+/* ─── step 4: O + KR 合成 OKR ─── */
+.ow-scene-4 {
+  align-items: center;
+  justify-content: center;
+}
+.ow-merge {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.ow-merge-side {
+  padding: 56px 48px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-width: 280px;
+}
+.ow-merge-o {
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  animation: ow-merge-slide-l 700ms var(--ease-quart) 200ms backwards;
+}
+.ow-merge-kr {
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  animation: ow-merge-slide-r 700ms var(--ease-quart) 350ms backwards;
+}
+@keyframes ow-merge-slide-l {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ow-merge-slide-r {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.ow-merge-letter {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 200px;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+.ow-merge-o .ow-merge-letter { color: var(--text); }
+.ow-merge-kr .ow-merge-letter { color: var(--text); }
+.ow-merge-role {
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--accent);
+}
+.ow-merge-plus,
+.ow-merge-equal {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--text-faint);
+  animation: ow-fade-in 400ms var(--ease-quart) 700ms backwards;
+}
+.ow-merge-result {
+  padding: 40px 56px;
+  border-radius: var(--r-card);
+  background: var(--accent);
+  animation: ow-result-pop 800ms var(--ease-back) 900ms backwards;
+}
+@keyframes ow-result-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+.ow-merge-okr {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 160px;
+  line-height: 0.85;
+  color: var(--surface);
+  letter-spacing: -0.04em;
+}
+
+/* ─── 共用 keyframes ─── */
+@keyframes ow-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ow-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

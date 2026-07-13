@@ -1,0 +1,42 @@
+.auto-start-gate {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.auto-start-gate-card {
+  padding: 48px 64px;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-stage);
+  text-align: center;
+}
+
+.auto-start-gate-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.auto-start-gate-hint {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.auto-start-gate-sub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+}

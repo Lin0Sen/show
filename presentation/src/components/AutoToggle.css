@@ -1,0 +1,56 @@
+.auto-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.auto-toggle:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auto-toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.auto-toggle-dot[data-mode="audio"] {
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.auto-toggle-dot[data-mode="auto"] {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.auto-toggle-label {
+  color: var(--text-2);
+}
+
+.auto-toggle-hint {
+  padding: 2px 6px;
+  background: var(--surface-3);
+  border-radius: 4px;
+  color: var(--text-faint);
+  font-size: 10px;
+}

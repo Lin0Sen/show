@@ -1,0 +1,10 @@
+.mask-reveal {
+  display: inline-block;
+  clip-path: inset(0 0 100% 0);
+  animation-fill-mode: backwards;
+}
+
+@keyframes mask-reveal-up {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}

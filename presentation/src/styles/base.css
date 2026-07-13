@@ -1,0 +1,145 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * base.css — 全局 reset + 字号 / 间距 / 圆角 / 缓动尺度 + primitive class
+ * 字号 / 间距尺度只供 primitive class 用，章节可自由 var() 或硬编码
+ * ───────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--shell);
+  font-family: var(--font-body);
+  font-feature-settings: var(--font-features);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── 尺度（primitive class 内部用，章节自由） ─── */
+:root {
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+  --r-xl: 32px;
+
+  --t-display-1: 180px;
+  --t-display-2: 128px;
+  --t-display-3: 96px;
+  --t-h1: 72px;
+  --t-h2: 56px;
+  --t-h3: 40px;
+  --t-body: 24px;
+  --t-cue: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  --track-tight: -0.02em;
+  --track-normal: 0;
+  --track-wide: 0.08em;
+
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back:  cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── primitive: hero number ─── */
+.hero-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  letter-spacing: var(--hero-num-track);
+  line-height: 0.9;
+}
+
+/* ─── primitive: rule (divider) ─── */
+.rule {
+  display: block;
+  height: var(--rule-w);
+  background: var(--rule);
+  border: none;
+}
+
+/* ─── primitive: card ─── */
+.card {
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: var(--card-shadow);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.card-glass {
+  border-radius: var(--r-card);
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow);
+}
+
+/* ─── primitive: stage frame ─── */
+.stage-frame {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-stage);
+  border-radius: var(--r-stage);
+}
+
+.stage-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--surface-pattern, none);
+  background-size: var(--surface-pattern-size, auto);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--surface-vignette, none);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── primitive: scene padding (舞台内边距) ─── */
+.scene-pad {
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── primitive: kicker / mono cue ─── */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-cue);
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-cue);
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}

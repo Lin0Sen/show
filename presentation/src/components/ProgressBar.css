@@ -1,0 +1,79 @@
+.progress-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 32px 20px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.06) 0%,
+    transparent 100%
+  );
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.progress-bar:hover {
+  opacity: 1;
+}
+
+.progress-bar-track {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.progress-bar-group {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.progress-bar-tick {
+  flex: 1;
+  height: 6px;
+  border: none;
+  border-radius: 3px;
+  background: var(--rule);
+  cursor: pointer;
+  padding: 0;
+  transition: background 200ms ease, height 200ms ease;
+}
+
+.progress-bar-tick:hover {
+  height: 8px;
+}
+
+.progress-bar-tick.is-past {
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.progress-bar-tick.is-current {
+  background: var(--accent);
+  height: 10px;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.progress-bar-labels {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.progress-bar-label {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  text-align: center;
+  transition: color 200ms ease;
+}
+
+.progress-bar-label.is-active {
+  color: var(--accent);
+}

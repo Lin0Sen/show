@@ -1,0 +1,306 @@
+/* ─────────────────────────────────────────────────────────────────
+ * vs-kpi · 第 4 章
+ * warm-keynote: 奶油底 + 青色 accent + Inter 黑体 + 32px 玻璃卡
+ * 每步主导动作：vs-smash / kpi-slide / okr-slide / duo-merge
+ * ───────────────────────────────────────────────────────────────── */
+
+.vk-scene {
+  width: 100%;
+  height: 100%;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--text);
+  position: relative;
+}
+
+/* ─── kicker 角标 ─── */
+.vk-kicker {
+  position: absolute;
+  top: 56px;
+  left: var(--stage-pad-x);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.vk-kicker-line {
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+}
+.vk-kicker-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ─── step 0: VS 引出 ─── */
+.vk-scene-0 {
+  align-items: center;
+  justify-content: center;
+}
+.vk-vs-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 56px;
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+.vk-vs-left,
+.vk-vs-right {
+  font-size: 320px;
+  color: var(--text);
+  animation: vk-side-smash 700ms var(--ease-back) backwards;
+}
+.vk-vs-left {
+  animation-delay: 200ms;
+}
+.vk-vs-right {
+  animation-delay: 350ms;
+}
+@keyframes vk-side-smash {
+  from { opacity: 0; transform: translateY(-40%) scale(1.3); }
+  60%  { opacity: 1; transform: translateY(0) scale(0.94); }
+  to   { transform: translateY(0) scale(1); }
+}
+.vk-vs-mid {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 120px;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  animation: vk-vs-pulse 1.6s ease-in-out 700ms infinite;
+}
+@keyframes vk-vs-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+.vk-vs-sub {
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--text-mute);
+  margin-top: 56px;
+  animation: vk-fade-up 600ms var(--ease-quart) 700ms backwards;
+}
+
+/* ─── step 1 / 2: 单侧 ─── */
+.vk-scene-1,
+.vk-scene-2 {
+  align-items: center;
+}
+.vk-side {
+  width: 90%;
+  padding: 64px 56px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  align-items: center;
+}
+.vk-side-kpi {
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  animation: vk-slide-from-left 700ms var(--ease-quart) 200ms backwards;
+}
+.vk-side-okr {
+  background: var(--card-glass-bg);
+  border: 2px solid var(--accent);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow), 0 0 60px var(--accent-soft);
+  animation: vk-slide-from-right 700ms var(--ease-quart) 200ms backwards;
+}
+@keyframes vk-slide-from-left {
+  from { opacity: 0; transform: translateX(-80px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes vk-slide-from-right {
+  from { opacity: 0; transform: translateX(80px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.vk-side-tag {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 96px;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+.vk-side-okr .vk-side-tag {
+  color: var(--accent);
+}
+.vk-side-flow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.vk-flow-node {
+  padding: 24px 36px;
+  border-radius: var(--r-card);
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--text-2);
+}
+.vk-side-kpi .vk-flow-node {
+  background: var(--surface);
+  border-color: var(--rule);
+}
+.vk-flow-em {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 32px var(--accent-soft);
+  font-weight: 900 !important;
+  animation: vk-flow-pop 600ms var(--ease-back) 800ms backwards;
+}
+@keyframes vk-flow-pop {
+  from { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+.vk-flow-arrow {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 56px;
+  color: var(--text-faint);
+  animation: vk-arrow-pulse 1.6s ease-in-out infinite;
+}
+@keyframes vk-arrow-pulse {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50%      { transform: translateX(8px); opacity: 1; }
+}
+.vk-side-label {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  animation: vk-fade-up 600ms var(--ease-quart) 1100ms backwards;
+}
+.vk-side-okr .vk-side-label {
+  color: var(--accent);
+}
+.vk-side-sub {
+  font-family: var(--font-body);
+  font-size: 40px;
+  color: var(--text-mute);
+  margin-top: 48px;
+  font-weight: 500;
+  animation: vk-fade-in 500ms var(--ease-quart) 1300ms backwards;
+}
+
+/* ─── step 3: 合一对照 ─── */
+.vk-scene-3 {
+  align-items: center;
+  gap: 56px;
+}
+.vk-duo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 48px;
+  align-items: center;
+  width: 90%;
+}
+.vk-duo-card {
+  padding: 64px 48px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+.vk-duo-kpi {
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  animation: vk-duo-left 700ms var(--ease-quart) 200ms backwards;
+}
+.vk-duo-okr {
+  background: var(--card-glass-bg);
+  border: 2px solid var(--accent);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow), 0 0 60px var(--accent-soft);
+  animation: vk-duo-right 700ms var(--ease-quart) 350ms backwards;
+}
+@keyframes vk-duo-left {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes vk-duo-right {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.vk-duo-tag {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+.vk-duo-okr .vk-duo-tag {
+  color: var(--accent);
+}
+.vk-duo-em {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: center;
+}
+.vk-duo-okr .vk-duo-em {
+  color: var(--accent);
+}
+.vk-duo-desc {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+.vk-duo-vs {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 72px;
+  color: var(--text-faint);
+  animation: vk-vs-pulse 1.6s ease-in-out infinite;
+}
+.vk-quote {
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: -0.01em;
+  animation: vk-fade-up 700ms var(--ease-quart) 900ms backwards;
+}
+.vk-quote-mark {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 96px;
+  color: var(--accent);
+  line-height: 0;
+  vertical-align: -0.2em;
+}
+.vk-quote-em {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+/* ─── 共用 keyframes ─── */
+@keyframes vk-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes vk-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

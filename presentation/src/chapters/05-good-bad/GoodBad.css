@@ -1,0 +1,334 @@
+/* ─────────────────────────────────────────────────────────────────
+ * good-bad · 第 5 章
+ * warm-keynote: 奶油底 + 青色 accent + Inter 黑体 + 32px 玻璃卡
+ * 每步主导动作：question / good-rise / bad-fall / case-duo / flow
+ * ───────────────────────────────────────────────────────────────── */
+
+.gb-scene {
+  width: 100%;
+  height: 100%;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--text);
+  position: relative;
+}
+
+/* ─── kicker 角标 ─── */
+.gb-kicker {
+  position: absolute;
+  top: 56px;
+  left: var(--stage-pad-x);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.gb-kicker-line {
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+}
+.gb-kicker-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ─── step 0: 反问 ─── */
+.gb-scene-0 {
+  align-items: center;
+  justify-content: center;
+}
+.gb-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 160px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.gb-hero-line {
+  display: block;
+}
+.gb-hero-line-1 {
+  color: var(--text);
+  animation: gb-fade-up 700ms var(--ease-quart) 100ms backwards;
+}
+.gb-hero-line-2 {
+  color: var(--accent);
+  animation: gb-fade-up 700ms var(--ease-quart) 350ms backwards;
+}
+
+/* ─── step 1/2: 好/坏 三标签 共用 ─── */
+.gb-scene-1,
+.gb-scene-2 {
+  align-items: center;
+}
+.gb-head {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  margin-bottom: 80px;
+}
+.gb-head-mark {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 120px;
+  line-height: 0.85;
+  animation: gb-mark-drop 600ms var(--ease-back) 100ms backwards;
+}
+@keyframes gb-mark-drop {
+  from { opacity: 0; transform: translateY(-40%) scale(1.4); }
+  60%  { opacity: 1; transform: translateY(0) scale(0.92); }
+  to   { transform: translateY(0) scale(1); }
+}
+.gb-head-good {
+  color: var(--accent);
+}
+.gb-head-bad {
+  color: var(--text-faint);
+}
+.gb-head-title {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 128px;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  animation: gb-fade-up 600ms var(--ease-quart) 300ms backwards;
+}
+.gb-tags {
+  display: flex;
+  gap: 40px;
+}
+.gb-tag {
+  padding: 56px 64px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-width: 260px;
+}
+.gb-tag-good {
+  background: var(--card-glass-bg);
+  border: 2px solid var(--accent);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow), 0 0 40px var(--accent-soft);
+  animation: gb-tag-rise 600ms var(--ease-back) backwards;
+}
+@keyframes gb-tag-rise {
+  from { opacity: 0; transform: translateY(80px) scale(0.85); }
+  60%  { opacity: 1; transform: translateY(-8px) scale(1.04); }
+  to   { transform: translateY(0) scale(1); }
+}
+.gb-tag-bad {
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  animation: gb-tag-fall 600ms var(--ease-back) backwards;
+}
+@keyframes gb-tag-fall {
+  from { opacity: 0; transform: translateY(-60px) scale(1.2); }
+  60%  { opacity: 1; transform: translateY(8px) scale(0.96); }
+  to   { transform: translateY(0) scale(1); }
+}
+.gb-tag-0 { animation-delay: 600ms; }
+.gb-tag-1 { animation-delay: 800ms; }
+.gb-tag-2 { animation-delay: 1000ms; }
+.gb-tag-num {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.gb-tag-good .gb-tag-num { color: var(--accent); }
+.gb-tag-bad  .gb-tag-num { color: var(--text-faint); }
+.gb-tag-text {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 64px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.gb-tag-bad .gb-tag-text {
+  color: var(--text-mute);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+  text-decoration-thickness: 4px;
+}
+
+/* ─── step 3: 案例对照 ─── */
+.gb-scene-3 {
+  align-items: center;
+}
+.gb-case-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  width: 86%;
+}
+.gb-case-card {
+  padding: 64px 56px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.gb-case-bad {
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  animation: gb-case-left 700ms var(--ease-quart) 200ms backwards;
+}
+.gb-case-good {
+  background: var(--card-glass-bg);
+  border: 2px solid var(--accent);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow), 0 0 60px var(--accent-soft);
+  animation: gb-case-right 700ms var(--ease-quart) 350ms backwards;
+}
+@keyframes gb-case-left {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes gb-case-right {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.gb-case-mark {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 0.85;
+}
+.gb-case-bad  .gb-case-mark { color: var(--text-faint); }
+.gb-case-good .gb-case-mark { color: var(--accent); }
+.gb-case-label {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+.gb-case-text {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 64px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.1;
+}
+.gb-case-bad .gb-case-text {
+  color: var(--text-mute);
+}
+.gb-case-strike {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 58%;
+  height: 6px;
+  background: var(--text-faint);
+  transform-origin: left center;
+  animation: gb-strike 600ms var(--ease-expo) 900ms backwards;
+}
+@keyframes gb-strike {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.gb-case-note {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: var(--text-mute);
+  font-weight: 500;
+  margin-top: 8px;
+}
+.gb-case-good .gb-case-note {
+  color: var(--accent);
+}
+
+/* ─── step 4: 实操 4 步流程 ─── */
+.gb-scene-4 {
+  align-items: center;
+  gap: 56px;
+}
+.gb-flow-head {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 96px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  animation: gb-fade-up 600ms var(--ease-quart) 100ms backwards;
+}
+.gb-flow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.gb-flow-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: gb-flow-step 600ms var(--ease-back) backwards;
+}
+@keyframes gb-flow-step {
+  from { opacity: 0; transform: translateY(40px) scale(0.9); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.04); }
+  to   { transform: translateY(0) scale(1); }
+}
+.gb-flow-item:nth-child(1) { animation-delay: 400ms; }
+.gb-flow-item:nth-child(2) { animation-delay: 600ms; }
+.gb-flow-item:nth-child(3) { animation-delay: 800ms; }
+.gb-flow-item:nth-child(4) { animation-delay: 1000ms; }
+.gb-flow-num {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 80px;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+.gb-flow-text {
+  padding: 24px 36px;
+  border-radius: var(--r-card);
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--text);
+}
+.gb-flow-conn {
+  font-family: var(--font-display-en);
+  font-weight: 900;
+  font-size: 48px;
+  color: var(--text-faint);
+  margin: 0 8px;
+  animation: gb-conn-pulse 1.6s ease-in-out infinite;
+}
+@keyframes gb-conn-pulse {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50%      { transform: translateX(6px); opacity: 1; }
+}
+.gb-flow-sub {
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  animation: gb-fade-up 600ms var(--ease-quart) 1300ms backwards;
+}
+
+/* ─── 共用 keyframes ─── */
+@keyframes gb-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

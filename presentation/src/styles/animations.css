@@ -1,0 +1,40 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * animations.css — 章节可复用的入场动画 keyframes
+ * ───────────────────────────────────────────────────────────────────── */
+
+@keyframes anim-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes anim-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes anim-scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  60%  { opacity: 1; transform: scale(1.02); }
+  to   { transform: scale(1); }
+}
+
+@keyframes anim-drop-in {
+  from { opacity: 0; transform: translateY(-60%) scale(1.5); }
+  60%  { opacity: 1; transform: translateY(0) scale(0.96); }
+  to   { transform: translateY(0) scale(1); }
+}
+
+@keyframes anim-grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes anim-grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes anim-strike {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}

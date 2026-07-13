@@ -1,0 +1,7 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * fonts.css — Google Fonts 引入
+ * display=swap 让字体加载期间用 fallback 不阻塞渲染
+ * 中文字体优先系统已装的 Source Han Sans / PingFang / Microsoft YaHei
+ * ───────────────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap");
